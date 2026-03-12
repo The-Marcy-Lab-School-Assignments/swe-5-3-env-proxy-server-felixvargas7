@@ -19,9 +19,8 @@ export const getTrendingGifs = async () => {
 
 export const getGifsBySearch = async (searchTerm) => {
   try {
-    const response = await fetch(
-      `https://api.giphy.com/v1/gifs/search?api_key=${API_KEY}&q=${searchTerm}&limit=3`,
-    );
+    const url = `/api/gifs/search?q=${searchTerm}`;
+    const response = await fetch(url);
 
     if (!response.ok) {
       throw new Error(

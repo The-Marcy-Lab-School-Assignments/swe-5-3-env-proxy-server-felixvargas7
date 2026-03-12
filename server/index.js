@@ -41,7 +41,20 @@ const getGifs = async (req, res) => {
   }
 };
 
+const getGifsBySearch = async (req, res) => {
+  try {
+    const searchTerm = req.query.q;
+    const API_KEY = process.env.API_KEY;
+    const url = `https://api.giphy.com/v1/gifs/search?api_key=${API_KEY}&q=${searchTerm}&limit=3`;
+    const response = await fetch(url);
+    const data = await response.json();
+    res.send(data);
+  } catch (error) {
+    res.status(500).send(error.message);
+  }
+};
 app.get("/api/gifs", getGifs);
+app.get("/api/gifs/search", getGifsBySearch);
 //////////////////////////
 // Listener
 //////////////////////////
