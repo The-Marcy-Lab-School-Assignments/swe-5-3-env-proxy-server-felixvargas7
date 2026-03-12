@@ -1,13 +1,13 @@
-const API_KEY = 'How can I include this without exposing it to the public?';
+// By creating the API key in server/index.js, we are able to remove it entirely from the frontend code
 
 export const getTrendingGifs = async () => {
   try {
-    const response = await fetch(`https://api.giphy.com/v1/gifs/trending?api_key=${API_KEY}&limit=3`);
-
+    const response = await fetch("/api/gifs");
     if (!response.ok) {
-      throw new Error(`Fetch failed with status - ${response.status}, ${response.statusText}`);
+      throw new Error(
+        `Fetch failed with status - ${response.status}, ${response.statusText}`,
+      );
     }
-
     const responseData = await response.json();
 
     return { data: responseData, error: null };
@@ -19,10 +19,13 @@ export const getTrendingGifs = async () => {
 
 export const getGifsBySearch = async (searchTerm) => {
   try {
-    const response = await fetch(`https://api.giphy.com/v1/gifs/search?api_key=${API_KEY}&q=${searchTerm}&limit=3`);
+    const url = `/api/gifs/search?q=${searchTerm}`;
+    const response = await fetch(url);
 
     if (!response.ok) {
-      throw new Error(`Fetch failed with status - ${response.status}, ${response.statusText}`);
+      throw new Error(
+        `Fetch failed with status - ${response.status}, ${response.statusText}`,
+      );
     }
 
     const responseData = await response.json();
